@@ -1,0 +1,82 @@
+{
+  "scanner": {
+    "name": "Linux Privilege Escalation Enumeration Scanner",
+    "version": "1.1.0"
+  },
+  "scan": {
+    "timestamp": "2026-08-12T15:50:00+00:00",
+    "duration_seconds": 2.14,
+    "modules_requested": [
+      "system", "users", "groups", "sudo", "suid", "sgid",
+      "permissions", "writable", "cron", "capabilities",
+      "processes", "services", "path", "ssh", "sensitive", "network"
+    ],
+    "modules_completed": [
+      "system", "users", "groups", "sudo", "suid", "sgid",
+      "permissions", "writable", "cron", "capabilities",
+      "processes", "services", "path", "ssh", "sensitive", "network"
+    ],
+    "modules_failed": []
+  },
+  "system": {
+    "os": "Linux",
+    "distro": "Linux-5.15.0-88-generic-x86_64-with-glibc2.35",
+    "kernel": "5.15.0-88-generic",
+    "arch": "x86_64",
+    "hostname": "ubuntu-security-audit",
+    "user": "student",
+    "uid": "1000",
+    "gid": "1000",
+    "shell": "/bin/bash",
+    "uptime": "4 hours, 12 mins"
+  },
+  "summary": {
+    "total": 4,
+    "high": 1,
+    "medium": 1,
+    "low": 1,
+    "info": 1
+  },
+  "findings": [
+    {
+      "finding_id": "PATH-002",
+      "category": "PATH Security",
+      "severity": "HIGH",
+      "title": "Current User Writable Directory Included in PATH",
+      "description": "One or more directories in execution PATH are writable by the current user context.",
+      "affected_resource": "PATH Directory Entries",
+      "evidence": "/home/student/bin (Owner: student, Group: student, Perms: 0o755)",
+      "recommendation": "Remove user write privileges on PATH directories (`chmod 755 <dir>`)."
+    },
+    {
+      "finding_id": "SUID-002",
+      "category": "SUID Enumeration",
+      "severity": "MEDIUM",
+      "title": "Potentially Security-Relevant SUID Binary Detected",
+      "description": "Potentially interesting SUID binary detected; manual security review is required to verify intended administrative use.",
+      "affected_resource": "SUID Executables",
+      "evidence": "/usr/bin/find (Owner: root, Group: root, Perms: 0o4755, Type: Binary executable)",
+      "recommendation": "Audit necessity of SUID permissions on listed utilities."
+    },
+    {
+      "finding_id": "SSH-002",
+      "category": "SSH Security",
+      "severity": "LOW",
+      "title": "SSH Password Authentication Enabled",
+      "description": "SSH daemon permits password-based authentication. Configuration review is recommended.",
+      "affected_resource": "SSH Daemon Configuration",
+      "evidence": "PasswordAuthentication yes",
+      "recommendation": "Consider enforcing SSH public key authentication and disabling password auth where appropriate."
+    },
+    {
+      "finding_id": "SYS-001",
+      "category": "System Information",
+      "severity": "INFO",
+      "title": "System Metadata Enumerated",
+      "description": "Collected basic OS environment, kernel, hostname, architecture, and current user identity.",
+      "affected_resource": "ubuntu-security-audit",
+      "evidence": "OS: Linux, Kernel: 5.15.0-88-generic, Arch: x86_64, Host: ubuntu-security-audit, User: student (UID 1000)",
+      "recommendation": "Review kernel release version against known vulnerabilities periodically."
+    }
+  ]
+}

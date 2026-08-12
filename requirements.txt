@@ -1,0 +1,6 @@
+# Linux Privilege Escalation Enumeration Scanner v1.1.0
+# Runtime Dependencies:
+# None - Python 3 Standard Library Only
+
+# Development / Testing Dependencies:
+pytest>=7.0.0

@@ -1,0 +1,11 @@
+# .gitignore
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+reports/*.txt
+reports/*.json
+reports/*.log
+.venv/
+env/
+venv/

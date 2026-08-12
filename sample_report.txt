@@ -1,0 +1,53 @@
+# Linux Privilege Escalation Enumeration Scanner Report (Sample Output)
+======================================================================
+
+Timestamp        : 2026-08-12T15:50:00+00:00
+Scan Duration    : 2.14 seconds
+Modules Requested: system, users, groups, sudo, suid, sgid, permissions, writable, cron, capabilities, processes, services, path, ssh, sensitive, network
+Modules Completed: system, users, groups, sudo, suid, sgid, permissions, writable, cron, capabilities, processes, services, path, ssh, sensitive, network
+Modules Failed   : None
+
+SYSTEM INFORMATION:
+  os: Linux
+  distro: Linux-5.15.0-88-generic-x86_64-with-glibc2.35
+  kernel: 5.15.0-88-generic
+  arch: x86_64
+  hostname: ubuntu-security-audit
+  user: student
+  uid: 1000
+  gid: 1000
+  shell: /bin/bash
+  uptime: 4 hours, 12 mins
+
+======================================================================
+FINDINGS SUMMARY (4 Total):
+======================================================================
+
+[HIGH] Current User Writable Directory Included in PATH (PATH-002)
+  Category: PATH Security
+  Resource: PATH Directory Entries
+  Description: One or more directories in execution PATH are writable by the current user context.
+  Evidence: /home/student/bin (Owner: student, Group: student, Perms: 0o755)
+  Recommendation: Remove user write privileges on PATH directories (`chmod 755 <dir>`).
+--------------------------------------------------
+[MEDIUM] Potentially Security-Relevant SUID Binary Detected (SUID-002)
+  Category: SUID Enumeration
+  Resource: SUID Executables
+  Description: Potentially interesting SUID binary detected; manual security review is required to verify intended administrative use.
+  Evidence: /usr/bin/find (Owner: root, Group: root, Perms: 0o4755, Type: Binary executable)
+  Recommendation: Audit necessity of SUID permissions on listed utilities.
+--------------------------------------------------
+[LOW] SSH Password Authentication Enabled (SSH-002)
+  Category: SSH Security
+  Resource: SSH Daemon Configuration
+  Description: SSH daemon permits password-based authentication. Configuration review is recommended.
+  Evidence: PasswordAuthentication yes
+  Recommendation: Consider enforcing SSH public key authentication and disabling password auth where appropriate.
+--------------------------------------------------
+[INFO] System Metadata Enumerated (SYS-001)
+  Category: System Information
+  Resource: ubuntu-security-audit
+  Description: Collected basic OS environment, kernel, hostname, architecture, and current user identity.
+  Evidence: OS: Linux, Kernel: 5.15.0-88-generic, Arch: x86_64, Host: ubuntu-security-audit, User: student (UID 1000)
+  Recommendation: Review kernel release version against known vulnerabilities periodically.
+--------------------------------------------------
